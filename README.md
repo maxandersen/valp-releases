@@ -9,7 +9,7 @@ These are [early-access builds](https://github.com/maxandersen/valp-releases/rel
 **Not sure which one to pick?** Download the executable for your machine. You don’t need to install Java first.
 
 > [!IMPORTANT]
-> **macOS:** These builds aren’t notarized yet. If Terminal prints `killed` or macOS can’t verify the developer, [check the download and approve it](#if-macos-blocks-the-download).
+> **macOS:** Already have JBang? [Run Valp directly](#run-with-jbang) without downloading a native launcher. The native launchers aren’t notarized yet. If Terminal prints `killed` or macOS can’t verify the developer, [check the download and approve it](#if-macos-blocks-the-download).
 
 | Platform | Executable | Small launcher (experimental) | Java 25+ |
 | --- | --- | --- | --- |
@@ -26,6 +26,24 @@ These are [early-access builds](https://github.com/maxandersen/valp-releases/rel
 Run without arguments to open a terminal window. Add `--help` for the CLI. Rex and zmx are optional.
 
 ## macOS
+
+### Run with JBang
+
+[JBang](https://www.jbang.dev/download/) can fetch Java 25 and run the platform JAR directly. Pick the command for your Mac. Use `--fresh` to get the latest early-access build, or omit it to reuse the cached download.
+
+**Apple silicon**
+
+```sh
+jbang --fresh --java 25 -R--enable-native-access=ALL-UNNAMED https://github.com/maxandersen/valp-releases/releases/download/early-access/valp-osx-aarch_64.jar
+```
+
+**Intel**
+
+```sh
+jbang --fresh --java 25 -R--enable-native-access=ALL-UNNAMED https://github.com/maxandersen/valp-releases/releases/download/early-access/valp-osx-x86_64.jar
+```
+
+### Run a downloaded executable or jr launcher
 
 Open Terminal and run `uname -m`. Pick Apple silicon for `arm64` or Intel for `x86_64`. Assuming you downloaded the executable to Downloads:
 
