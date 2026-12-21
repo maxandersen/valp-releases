@@ -1,0 +1,8 @@
+{
+  "aliases": {
+    "valp": {
+      "script-ref": "valp.java",
+      "description": "Valp - a terminal eager to learn new tricks"
+    }
+  }
+}

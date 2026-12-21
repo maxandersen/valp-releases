@@ -2,6 +2,29 @@
 
 Valp is a tiling terminal for macOS, Linux and Windows. Organize terminals in workspaces, split tabs into panes and pick up existing Rex or zmx sessions.
 
+## Run with JBang
+
+With [JBang](https://www.jbang.dev/download/) installed, the same command works on macOS, Linux and Windows:
+
+```sh
+jbang valp@maxandersen/valp-releases
+```
+
+JBang fetches Java 25 if needed and picks the early-access JAR for your OS and CPU. On macOS this avoids the separate native launcher.
+
+To install `valp` as a command:
+
+```sh
+jbang app install valp@maxandersen/valp-releases
+valp
+```
+
+To run the newest build instead of the cached one:
+
+```sh
+jbang --fresh valp@maxandersen/valp-releases
+```
+
 ## Download
 
 These are [early-access builds](https://github.com/maxandersen/valp-releases/releases/tag/early-access). The links stay the same as new builds replace older ones. This repository distributes binaries. GitHub’s automatic “Source code” archives don’t contain Valp.
@@ -21,29 +44,11 @@ These are [early-access builds](https://github.com/maxandersen/valp-releases/rel
 
 - **Executable:** unpacks Valp and fetches Java 25 on first run if needed.
 - **jr:** downloads Valp and a suitable Java runtime on first run. You don’t need the `.update.json` files.
-- **JAR:** use this if you already have Java 25 or newer. Pick the JAR for your platform, not the plain `valp.jar` used by the JBang catalog.
+- **JAR:** use this if you already have Java 25 or newer. Pick the JAR for your platform, not the plain `valp.jar` which doesn’t include platform dependencies.
 
 Run without arguments to open a terminal window. Add `--help` for the CLI. Rex and zmx are optional.
 
 ## macOS
-
-### Run with JBang
-
-[JBang](https://www.jbang.dev/download/) can fetch Java 25 and run the platform JAR directly. Pick the command for your Mac. Use `--fresh` to get the latest early-access build, or omit it to reuse the cached download.
-
-**Apple silicon**
-
-```sh
-jbang --fresh --java 25 -R--enable-native-access=ALL-UNNAMED https://github.com/maxandersen/valp-releases/releases/download/early-access/valp-osx-aarch_64.jar
-```
-
-**Intel**
-
-```sh
-jbang --fresh --java 25 -R--enable-native-access=ALL-UNNAMED https://github.com/maxandersen/valp-releases/releases/download/early-access/valp-osx-x86_64.jar
-```
-
-### Run a downloaded executable or jr launcher
 
 Open Terminal and run `uname -m`. Pick Apple silicon for `arm64` or Intel for `x86_64`. Assuming you downloaded the executable to Downloads:
 
